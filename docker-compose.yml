@@ -1,0 +1,37 @@
+services:
+  backend:
+    build: .
+    container_name: nlp-backend
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_DIR: /models
+      DATASET_PATH: /data/news_dataset.csv
+      CLASS_LABELS: '{"1":"World","2":"Sport","3":"Bussines","4":"Sci/Tech"}'
+    volumes:
+      - ./modelos:/models:ro
+      - ./news_dataset.csv:/data/news_dataset.csv:ro
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: nlp-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: nlp-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus

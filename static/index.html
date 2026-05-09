@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clasificador de noticias</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Clasificador de textos</h1>
+        <p>
+          Selecciona el modelo (LSTM, GRU o Transformer) y envía un texto para
+          clasificarlo según el dataset de entrenamiento.
+        </p>
+      </header>
+
+      <section class="panel">
+        <label for="model">Modelo</label>
+        <select id="model"></select>
+
+        <label for="text">Texto</label>
+        <textarea
+          id="text"
+          rows="6"
+          placeholder="Introduce un texto (título + descripción)"
+        ></textarea>
+
+        <button id="predict">Clasificar</button>
+        <div id="error" class="error"></div>
+      </section>
+
+      <section class="panel results">
+        <h2>Resultado</h2>
+        <div class="summary" id="summary">A la espera de una consulta…</div>
+        <div class="probabilities" id="probabilities"></div>
+      </section>
+
+      <section class="panel tips">
+        <h2>Dashboard</h2>
+        <p>
+          El dashboard de métricas está disponible en Grafana. Por defecto:
+          <strong>http://localhost:3000</strong> (usuario: <code>admin</code>,
+          contraseña: <code>admin</code>).
+        </p>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
